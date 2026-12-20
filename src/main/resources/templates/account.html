@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Compte</title></head>
+<body>
+<main>
+  <h1 th:text="${admin} ? 'Administration' : 'Mon compte'">Mon compte</h1>
+  <p>Connecté en tant que <strong th:text="${name}"></strong>.</p>
+  <form method="post" th:action="@{/logout}"><button type="submit">Se déconnecter</button></form>
+</main>
+</body>
+</html>

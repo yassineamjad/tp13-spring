@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Connexion</title></head>
+<body>
+<main>
+  <h1>Connexion au portail</h1>
+  <p th:if="${param.error}" role="alert">Identifiants invalides.</p>
+  <p th:if="${param.logout}" role="status">Vous êtes déconnecté.</p>
+  <form method="post" th:action="@{/login}">
+    <p><label for="username">Identifiant</label> <input id="username" name="username" autocomplete="username" required autofocus></p>
+    <p><label for="password">Mot de passe</label> <input id="password" type="password" name="password" autocomplete="current-password" required></p>
+    <button type="submit">Se connecter</button>
+  </form>
+  <p th:if="${oidc}"><a th:href="@{/oauth2/authorization/keycloak}">Se connecter avec Keycloak</a></p>
+</main>
+</body>
+</html>
